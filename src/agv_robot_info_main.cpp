@@ -7,10 +7,14 @@ int main(int argc, char **argv) {
   std::string ip_address = "169.254.5.180";
   std::string firmware_version = "3.5.8";
   std::string maximum_payload = "100 Kg";
+  std::string hydraulic_oil_temperature = "45C";
+  std::string hydraulic_oil_tank_fill_level = "100%";
+  std::string hydraulic_oil_pressure = "250 bar";
   ros::NodeHandle nh;
   AGVRobotInfo robot_info =
       AGVRobotInfo(&nh, robot_description, serial_number, ip_address,
-                   firmware_version, maximum_payload);
+                   firmware_version, maximum_payload, hydraulic_oil_temperature,
+                   hydraulic_oil_tank_fill_level, hydraulic_oil_pressure);
   ros::Rate rate(10);
   while (!ros::isShuttingDown()) {
     robot_info.publish_data();
